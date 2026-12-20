@@ -16,6 +16,10 @@ Windows launcher and graphics mod for Madagascar (2005).
 
 The original game and third-party binaries are not included. Supply a lawful copy of the game.
 
+## Finding the game (2005, Windows)
+
+The [Madagascar page on My Abandonware](https://www.myabandonware.com/game/madagascar-lo8) lists **English** and **Russian** under Windows version. This is a third-party site. The rights holder's permission to distribute the files has not been verified. Check your usage rights and scan files for safety. [GOG Dreamlist](https://www.gog.com/dreamlist/game/madagascar-2005) is a voting page and does not provide a download.
+
 ## Quick start
 
 Requirements are Windows, PowerShell and .NET Framework 4.x with the C# compiler.

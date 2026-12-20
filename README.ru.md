@@ -16,6 +16,10 @@
 
 Оригинальная игра и сторонние бинарные файлы в репозиторий не входят. Понадобится легальная копия игры.
 
+## Где найти игру (2005, Windows)
+
+[Страница Madagascar на My Abandonware](https://www.myabandonware.com/game/madagascar-lo8) содержит варианты **Russian** и **English** в разделе Windows version. Это сторонний сайт. Разрешение правообладателя на распространение не подтверждено. Проверьте права на использование и безопасность файлов. [GOG Dreamlist](https://www.gog.com/dreamlist/game/madagascar-2005) — страница голосования, скачивания там нет.
+
 ## Быстрый старт
 
 Нужны Windows, PowerShell и .NET Framework 4.x с компилятором C#.
