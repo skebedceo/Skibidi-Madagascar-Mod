@@ -20,6 +20,23 @@ The original game and third-party binaries are not included. Supply a lawful cop
 
 The [Madagascar page on My Abandonware](https://www.myabandonware.com/game/madagascar-lo8) lists **English** and **Russian** under Windows version. This is a third-party site. The rights holder's permission to distribute the files has not been verified. Check your usage rights and scan files for safety. [GOG Dreamlist](https://www.gog.com/dreamlist/game/madagascar-2005) is a voting page and does not provide a download.
 
+## Windows 11 fix
+
+The third-party [MadagascarFix v2.0](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix/releases/tag/v2.0) targets startup crashes, missing sound and resolution selection. See the [author's project](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix) for source and limitations. Compatibility with this mod has not been independently tested.
+
+1. Close the game and launcher. Back up the game folder and current settings.
+2. Download the ZIP from the author's release, scan it and extract it to a separate folder.
+3. Run MadagascarFix.exe. For a custom installation, pass the path to GAME.exe from PowerShell, for example
+
+   ~~~powershell
+   & "D:\Fix\MadagascarFix.exe" --game "D:\Games\Skibidi-Madagascar\Game\GAME.exe"
+   ~~~
+
+   For the English version, replace `Game` with `GameEnglish`.
+4. Choose a resolution in the wizard and check startup and sound. Then try launching through Skibidi Madagascar. If problems persist, inspect `madagascar_fix.log` beside the fix and restore your backup if needed.
+
+The fix may add audio libraries beside the game and change the resolution in the registry. Check existing DLLs before adding other sound fixes.
+
 ## Quick start
 
 Requirements are Windows, PowerShell and .NET Framework 4.x with the C# compiler.
