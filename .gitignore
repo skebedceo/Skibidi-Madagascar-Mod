@@ -1,0 +1,13 @@
+dist/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.exe
+*.dll
+*.log
+Game/
+HDTextures/
+TextureBackup/
+Skibidi-backup-*/
