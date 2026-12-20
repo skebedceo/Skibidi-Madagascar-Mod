@@ -10,18 +10,8 @@ internal static class LauncherSmoke
     {
         try
         {
-            if (args.Length < 1 || args.Length > 2) throw new ArgumentException("Expected launcher path and optional fix archive.");
+            if (args.Length != 1) throw new ArgumentException("Expected launcher path.");
             Type type = Assembly.LoadFrom(args[0]).GetType("MadagascarLauncher", true);
-            var extractFix = type.GetMethod("ExtractWindowsFix", BindingFlags.NonPublic | BindingFlags.Static);
-            bool rejected = false;
-            try { extractFix.Invoke(null, new object[] { new byte[] { 1, 2, 3 } }); }
-            catch (TargetInvocationException ex) { rejected = ex.InnerException is System.IO.InvalidDataException; }
-            if (!rejected) throw new Exception("Untrusted fix archive was not rejected.");
-            if (args.Length == 2)
-            {
-                byte[] exe = (byte[])extractFix.Invoke(null, new object[] { System.IO.File.ReadAllBytes(args[1]) });
-                if (exe.Length < 2 || exe[0] != 'M' || exe[1] != 'Z') throw new Exception("Invalid fix executable.");
-            }
             using (var form = (Form)Activator.CreateInstance(type))
             {
                 var pages = (IList)type.GetField("pages", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(form);

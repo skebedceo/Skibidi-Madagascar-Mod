@@ -108,7 +108,6 @@ internal sealed partial class MadagascarLauncher : Form
         Slider(sound, music, musicValue, "Music volume", 18, 100);
         Slider(sound, effects, effectsValue, "Effects volume", 95, 100);
         Check(sound, rumble, "Controller vibration", 177);
-        BuildWindowsFixControls(sound);
         BuildControlsPage(Page("Keyboard"));
         BuildGamepadPage(Page("Controller"));
         BuildShaderPage(Page("Effects"));

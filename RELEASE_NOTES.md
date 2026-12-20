@@ -1,17 +1,13 @@
-# Skibidi Madagascar v1.1.0
+# Skibidi Madagascar v1.1.1
 
 ## English
 
-- Added **Audio → Windows 11 fix wizard** to the launcher.
-- The wizard downloads MadagascarFix v2.0 from its author's GitHub release after confirmation and verifies the archive SHA-256.
-- Added tests for rejecting unverified archives. See the README for setup and limitations.
-
-The original game is not included. The external fix is downloaded on demand. Compatibility with every game version has not been verified.
+- Removed the MadagascarFix wizard and its download integration.
+- Updated the English and Russian README guides.
+- Existing third-party files in game folders are left untouched.
 
 ## Русский
 
-- В лаунчер добавлен **Audio → Windows 11 fix wizard**.
-- После подтверждения мастер скачивает MadagascarFix v2.0 из релиза автора и проверяет SHA-256 архива.
-- Добавлены тесты проверки архива. Настройка и ограничения описаны в README.
-
-Оригинальная игра не включена. Сторонний фикс скачивается по запросу. Совместимость со всеми версиями игры не проверена.
+- Удалён мастер MadagascarFix и его загрузка.
+- Обновлены README на русском и английском.
+- Ранее установленные сторонние файлы в папках игры остаются на месте.

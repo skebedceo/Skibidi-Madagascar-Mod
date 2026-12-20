@@ -20,11 +20,11 @@ function Invoke-CSharpCompiler {
 
 $references = '/reference:System.dll,System.Drawing.dll,System.Windows.Forms.dll'
 $launcherFiles = @(
-    'ModLauncher.cs', 'LauncherLayout.cs', 'LauncherLanguage.cs', 'GameLanguage.cs', 'LauncherWindowsFix.cs', 'LauncherControls.cs', 'LauncherShaders.cs', 'LauncherRender.cs',
+    'ModLauncher.cs', 'LauncherLayout.cs', 'LauncherLanguage.cs', 'GameLanguage.cs', 'LauncherControls.cs', 'LauncherShaders.cs', 'LauncherRender.cs',
     'LauncherColor.cs', 'LauncherDetail.cs', 'LauncherFilters.cs', 'LauncherQuality.cs',
     'LauncherFun.cs', 'WindowsGamepad.cs', 'TexturePack.cs', 'DisplayModes.cs'
 ) | ForEach-Object { Join-Path $source $_ }
-Invoke-CSharpCompiler (@('/nologo', '/target:winexe', "/out:$(Join-Path $output 'Skibidi Madagascar.exe')", $references, '/reference:System.IO.Compression.dll') + $launcherFiles)
+Invoke-CSharpCompiler (@('/nologo', '/target:winexe', "/out:$(Join-Path $output 'Skibidi Madagascar.exe')", $references) + $launcherFiles)
 Invoke-CSharpCompiler (@('/nologo', '/target:winexe', "/out:$(Join-Path $output 'SkibidiOverlay.exe')", $references) +
     @((Join-Path $source 'SkibidiOverlay.cs'), (Join-Path $source 'FunEffects.cs'), (Join-Path $source 'GameLanguage.cs')))
 Invoke-CSharpCompiler (@('/nologo', '/target:winexe', '/platform:x86', "/out:$(Join-Path $output 'SkibidiGamepad.exe')", $references) +
