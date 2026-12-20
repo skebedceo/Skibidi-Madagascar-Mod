@@ -1,19 +1,17 @@
-# Skibidi Madagascar v1.0.0
+# Skibidi Madagascar v1.1.0
 
 ## English
 
-- Windows launcher with graphics profiles, shader settings and controller mapping
-- Russian and English game selection
-- Game import and installation scripts
-- English and Russian guides
+- Added **Audio → Windows 11 fix wizard** to the launcher.
+- The wizard downloads MadagascarFix v2.0 from its author's GitHub release after confirmation and verifies the archive SHA-256.
+- Added tests for rejecting unverified archives. See the README for setup and limitations.
 
-Extract the archive, supply your own game files using the import script, and follow the README. The original game and third-party binaries are excluded.
+The original game is not included. The external fix is downloaded on demand. Compatibility with every game version has not been verified.
 
 ## Русский
 
-- Лаунчер Windows с графическими профилями, настройками шейдера и геймпада
-- Выбор русской и английской версии игры
-- Скрипты импорта и установки
-- Руководства на русском и английском
+- В лаунчер добавлен **Audio → Windows 11 fix wizard**.
+- После подтверждения мастер скачивает MadagascarFix v2.0 из релиза автора и проверяет SHA-256 архива.
+- Добавлены тесты проверки архива. Настройка и ограничения описаны в README.
 
-Распакуйте архив, импортируйте свою копию игры и следуйте README. Оригинальная игра и сторонние бинарные файлы в архив не входят.
+Оригинальная игра не включена. Сторонний фикс скачивается по запросу. Совместимость со всеми версиями игры не проверена.

@@ -22,20 +22,14 @@ The [Madagascar page on My Abandonware](https://www.myabandonware.com/game/madag
 
 ## Windows 11 fix
 
-The third-party [MadagascarFix v2.0](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix/releases/tag/v2.0) targets startup crashes, missing sound and resolution selection. See the [author's project](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix) for source and limitations. Compatibility with this mod has not been independently tested.
+In the launcher, open **Audio → Windows 11 fix wizard**. The wizard runs the third-party MadagascarFix v2.0 by IvanSemenovVetarion to address startup crashes and audio issues. [Source and limitations](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix) · [Author's release](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix/releases/tag/v2.0).
 
-1. Close the game and launcher. Back up the game folder and current settings.
-2. Download the ZIP from the author's release, scan it and extract it to a separate folder.
-3. Run MadagascarFix.exe. For a custom installation, pass the path to GAME.exe from PowerShell, for example
+1. Install the game, select its language under **Language** and close the game. Back up the game folder and settings.
+2. Click the wizard button and confirm the download. The launcher checks the archive's SHA-256 before running it. Internet access is required.
+3. Follow the wizard. It may add audio libraries beside GAME.exe and change the resolution in the registry. Check startup and sound.
+4. Close the game and wizard. Select the desired resolution in **Graphics** and press **Play** to launch with Skibidi Madagascar settings.
 
-   ~~~powershell
-   & "D:\Fix\MadagascarFix.exe" --game "D:\Games\Skibidi-Madagascar\Game\GAME.exe"
-   ~~~
-
-   For the English version, replace `Game` with `GameEnglish`.
-4. Choose a resolution in the wizard and check startup and sound. Then try launching through Skibidi Madagascar. If problems persist, inspect `madagascar_fix.log` beside the fix and restore your backup if needed.
-
-The fix may add audio libraries beside the game and change the resolution in the registry. Check existing DLLs before adding other sound fixes.
+The wizard log is at `Tools\Windows11Fix\madagascar_fix.log` beside the launcher. If needed, inspect the log and restore your backup. Compatibility with every game version is not guaranteed. If DSOAL could not be installed, the wizard's fallback startup patch applies only when the wizard launches the game.
 
 ## Quick start
 
