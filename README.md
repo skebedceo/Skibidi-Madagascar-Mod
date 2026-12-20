@@ -20,11 +20,18 @@ The original game and third-party binaries are not included. Supply a lawful cop
 
 The [Madagascar page on My Abandonware](https://www.myabandonware.com/game/madagascar-lo8) lists **English** and **Russian** under Windows version. This is a third-party site. The rights holder's permission to distribute the files has not been verified. Check your usage rights and scan files for safety. [GOG Dreamlist](https://www.gog.com/dreamlist/game/madagascar-2005) is a voting page and does not provide a download.
 
-## Windows 11 compatibility
+## Windows 11 fix
 
-The MadagascarFix wizard by Ivan Semenov has been removed. The launcher no longer downloads or runs this fix. Use your installed copy of Madagascar (2005). Compatibility depends on the game build and system.
+The MadagascarFix wizard has been restored in v1.1.2.
 
-If you used the wizard previously, back up the game folder before changing audio libraries. Previously installed third-party files are not removed automatically.
+In the launcher, open **Audio → Windows 11 fix wizard**. The wizard runs the third-party MadagascarFix v2.0 by IvanSemenovVetarion to address startup crashes and audio issues. [Source and limitations](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix) · [Author's release](https://github.com/IvanSemenovVetarion/madagascar-2005-win11-fix/releases/tag/v2.0).
+
+1. Install the game, select its language under **Language** and close the game. Back up the game folder and settings.
+2. Click the wizard button and confirm the download. The launcher checks the archive's SHA-256 before running it. Internet access is required.
+3. Follow the wizard. It may add audio libraries beside GAME.exe and change the resolution in the registry. Check startup and sound.
+4. Close the game and wizard. Select the desired resolution in **Graphics** and press **Play** to launch with Skibidi Madagascar settings.
+
+The wizard log is at `Tools\Windows11Fix\madagascar_fix.log` beside the launcher. If needed, inspect the log and restore your backup. Compatibility with every game version is not guaranteed. If DSOAL could not be installed, the wizard's fallback startup patch applies only when the wizard launches the game.
 
 ## Quick start
 
