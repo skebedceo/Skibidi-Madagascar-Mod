@@ -1,56 +1,70 @@
 # Skibidi Madagascar
 
-An English-language launcher and graphics mod for the Windows version of Madagascar (2005). The repository contains the launcher, overlay, controller tools and shader source. Game files are not included.
+Windows launcher and graphics mod for Madagascar (2005).
 
-## Build
+**English** · [Русский](README.ru.md)
 
-Install .NET Framework 4.x with the C# compiler, then run
+[Build status](https://github.com/skebedceo/Skibidi-Madagascar-Mod/actions/workflows/build.yml) · [Report an issue](https://github.com/skebedceo/Skibidi-Madagascar-Mod/issues)
+
+## What is included
+
+- Launcher with display, camera, graphics and controller settings
+- Four graphics profiles and a configurable ReShade shader
+- Russian and English game selection
+- Optional overlay and effects, with keyboard shortcuts
+- Build, installation and game import scripts, plus launcher smoke tests
+
+The original game and third-party binaries are not included. Supply a lawful copy of the game.
+
+## Quick start
+
+Requirements are Windows, PowerShell and .NET Framework 4.x with the C# compiler.
+
+1. Clone or download this repository.
+2. Create a separate installation folder, such as `D:\Games\Skibidi-Madagascar`.
+3. Copy the complete game into `Game` for Russian or `GameEnglish` for English. Both versions can coexist. Each folder must contain `GAME.exe`.
+4. Build and install from the repository folder.
 
 ~~~powershell
-.\scripts\Build.ps1
-~~~
-
-Add -RunSmoke to check the launcher layout and graphics profiles. Build outputs are in dist.
-
-## Install
-
-Place your own game versions in the mod root using either or both directories.
-
-- Game\GAME.exe — Russian version, with its complete game files.
-- GameEnglish\GAME.exe — English version, with its complete game files.
-
-Then run
-
-~~~powershell
+New-Item -ItemType Directory -Path "D:\Games\Skibidi-Madagascar" -Force
+.\scripts\Import-Game.ps1 -SourceDirectory "D:\Games\Madagascar" -GameRoot "D:\Games\Skibidi-Madagascar" -Language Russian
+.\scripts\Build.ps1 -RunSmoke
 .\scripts\Install.ps1 -GameRoot "D:\Games\Skibidi-Madagascar"
 ~~~
 
-The installer backs up files it replaces. Launch Skibidi Madagascar.exe from the target folder. The Language section selects the version launched by Play. If a version is missing, the launcher explains where to place it.
+For English, use `-Language English` with the English game directory. The import script refuses to overwrite an existing destination. You can also copy the folders manually.
 
-## Graphics
+Launch `Skibidi Madagascar.exe` from the installation folder. Select the game language in the launcher and press Play. The launcher reports a missing version if its executable is absent.
 
-Install [ReShade](https://reshade.me/) for each game executable using Direct3D 9. Place d3d8.dll from the official [d3d8to9 releases](https://github.com/crosire/d3d8to9/releases) beside each executable. Back up existing DLLs before replacing them. See the [ReShade guide](https://reshade.me/d3d8to9).
+## Graphics setup
 
-The launcher writes a separate SkibidiPreset.ini for the selected version. ReShade.ini is backed up as ReShade.ini.skibidi-backup before it is changed. Use Graphics > Check ReShade after starting the game to inspect the log.
+Install [ReShade](https://reshade.me/) for each `GAME.exe` using Direct3D 9. Place `d3d8.dll` from the official [d3d8to9 releases](https://github.com/crosire/d3d8to9/releases) beside each executable. Back up any existing DLL before replacing it. See the [ReShade guide](https://reshade.me/d3d8to9).
+
+The launcher writes a preset for the selected version and backs up ReShade.ini before changing it. After starting the game, use Graphics > Check ReShade to inspect the log.
 
 ## Controls
 
-- Ctrl+F searches launcher sections and settings. Ctrl+S saves. Ctrl+Page Up/Down moves between visible sections.
-- F7 toggles the mod indicator.
-- F10 starts a random enabled effect.
-- Keyboard and controller mappings can be edited in the launcher. PS4 compatibility depends on how Windows detects the controller.
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+F | Search launcher settings |
+| Ctrl+S | Save settings |
+| Ctrl+Page Up / Down | Switch visible launcher sections |
+| F7 | Toggle the mod indicator |
+| F10 | Start a random enabled effect |
 
-## Features and limits
+Keyboard and controller mappings can be edited in the launcher. PS4 compatibility depends on how Windows detects the controller.
 
-The launcher includes four image profiles, display and camera settings, shader controls, controller mapping and an experimental 2x PNG pack. Texture backups are separate for each version, in TextureBackup and TextureBackup-EN. To restore originals, disable the pack and launch the game, or run TextureBuilder.exe --restore for the selected version.
+## Graphics limits
 
-The shader processes the rendered frame. It does not implement ray tracing or DLSS. The PNG pack affects individual Images files, while textures inside level archives remain unchanged. The overlay may be unavailable in exclusive fullscreen mode.
+The shader processes the rendered frame. It does not implement ray tracing or DLSS. The optional 2x PNG pack affects individual Images files, while textures inside level archives remain unchanged. Texture backups are stored separately in `TextureBackup` and `TextureBackup-EN`. Disable the pack and launch the game to restore originals, or use `TextureBuilder.exe --restore` for the selected version. The overlay may be unavailable in exclusive fullscreen mode.
 
-## Project layout
+## Development
 
-- src/ — C# source
-- shaders/ — ReShade shader
-- scripts/ — build and installation scripts
-- tests/ — launcher smoke tests
+| Path | Purpose |
+| --- | --- |
+| `src/` | C# source |
+| `shaders/` | ReShade shader |
+| `scripts/` | Build, install and import scripts |
+| `tests/` | Launcher smoke tests |
 
-Use your own lawful copies of the game. Game assets and third-party binaries are distributed separately.
+Run `.\scripts\Build.ps1 -RunSmoke` to build and test. Outputs are written to `dist/`. Game files, generated binaries and local backups are excluded from Git.

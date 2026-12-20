@@ -8,6 +8,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build
+      - name: Build and smoke test
         shell: powershell
-        run: .\scripts\Build.ps1
+        run: .\scripts\Build.ps1 -RunSmoke

@@ -8,6 +8,10 @@ obj/
 *.dll
 *.log
 Game/
+GameEnglish/
 HDTextures/
+HDTextures-EN/
 TextureBackup/
+TextureBackup-EN/
+Sound/
 Skibidi-backup-*/
